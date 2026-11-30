@@ -1,10 +1,11 @@
 import { useState } from "react";
+import { Link } from "react-router";
 
 type SidebarProps = {
     isOpen: boolean;
 };
 
-type switchStatus = "overview" | "data" | "settings";
+type switchStatus = "overview" | "website" | "business" | "reports" | "settings";
 
 const classs = "bg-blue-50 w-full transition-all rounded-xl text-blue-600";
 
@@ -22,9 +23,19 @@ export default function Sidebar({isOpen}: SidebarProps) {
                     } className={`block py-1 ${selection === "overview" ? classs : ""}`}>Overview</a>
                 </li>
                 <li>
+                    <Link to="/website-analytics" onClick={
+                        () => switchSelection("website")
+                    } className={`block py-1 ${selection === "website" ? classs : ""}`}>Website Analytics</Link>
+                </li>
+                <li>
                     <a href="#" onClick={
-                        () => switchSelection("data")
-                    } className={`block py-1 ${selection === "data" ? classs : ""}`}>Data</a>
+                        () => switchSelection("business")
+                    } className={`block py-1 ${selection === "business" ? classs : ""}`}>Business Analytics</a>
+                </li>
+                <li>
+                    <a href="#" onClick={
+                        () => switchSelection("reports")
+                    } className={`block py-1 ${selection === "reports" ? classs : ""}`}>Reports</a>
                 </li>
                 <li className="mt-auto">
                     <a href="#"onClick={
