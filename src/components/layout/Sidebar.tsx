@@ -4,8 +4,12 @@ type SidebarProps = {
     isOpen: boolean;
 };
 
+type switchStatus = "overview" | "data" | "settings";
+
+const classs = "bg-blue-50 w-full transition-all rounded-xl text-blue-600";
+
 export default function Sidebar({isOpen}: SidebarProps) {
-    const [selection, switchSelection] = useState("overview");
+    const [selection, switchSelection] = useState<switchStatus>("overview");
     return (
         <aside className={`fixed inset-y-0 left-0 z-40 flex w-56 shrink-0 flex-col shadow-[0px_2px_15px_rgba(0,0,0,0.08)] bg-white p-4 transition-transform duration-200 md:static md:translate-x-0 ${
     isOpen ? "translate-x-0" : "-translate-x-full"
@@ -15,17 +19,17 @@ export default function Sidebar({isOpen}: SidebarProps) {
                 <li>
                     <a href="#" onClick={
                         () => switchSelection("overview")
-                    } className={`block py-1 ${selection === "overview" ? "bg-blue-50 w-full transition-all rounded-xl text-blue-600" : ""}`}>Overview</a>
+                    } className={`block py-1 ${selection === "overview" ? classs : ""}`}>Overview</a>
                 </li>
                 <li>
                     <a href="#" onClick={
                         () => switchSelection("data")
-                    } className={`block py-1 ${selection === "data" ? "bg-blue-50 w-full rounded-xl transition-all text-blue-600" : ""}`}>Data</a>
+                    } className={`block py-1 ${selection === "data" ? classs : ""}`}>Data</a>
                 </li>
                 <li className="mt-auto">
                     <a href="#"onClick={
                         () => switchSelection("settings")
-                    } className={`block py-1 ${selection === "settings" ? "bg-blue-50 w-full transition-all rounded-xl text-blue-600" : ""}`}>
+                    } className={`block py-1 ${selection === "settings" ? classs : ""}`}>
                     Settings</a>
                 </li>
             </ul>
