@@ -21,28 +21,27 @@ export default function Sidebar({isOpen}: SidebarProps) {
                 <li>
                     <a href="#" onClick={
                         () => switchSelection("overview")
-                    } className={`block py-1 ${selection === "overview" ? classs : ""}`}>Overview</a>
+                       } className={`block py-1 ${selection === "overview" ? classs : ""}`}>Overview</a>
                 </li>
                 <li>
                     <NavLink to="/website-analytics" className={({isActive}) => 
-                        `block py-1 ${isActive ? classs : ""}`}>
+                        `block py-1 ${isActive ? classs : ""}`}>WebsiteAnalytics
                     </NavLink>
                 </li>
                 <li>
-                    <a href="#" onClick={
-                        () => switchSelection("business")
-                    } className={`block py-1 ${selection === "business" ? classs : ""}`}>Business Analytics</a>
+                    <NavLink to="/business-analytics" className={({isActive}) => 
+                        `block py-1 ${isActive ? classs : ""}`}>BusinessAnalytics
+                    </NavLink>
                 </li>
                 <li>
-                    <a href="#" onClick={
-                        () => switchSelection("reports")
-                    } className={`block py-1 ${selection === "reports" ? classs : ""}`}>Reports</a>
+                    <NavLink to="/reports" className={({isActive}) => 
+                        `block py-1 ${isActive ? classs : ""}`}>Reports
+                    </NavLink>
                 </li>
                 <li className="mt-auto">
-                    <a href="#"onClick={
-                        () => switchSelection("settings")
-                    } className={`block py-1 ${selection === "settings" ? classs : ""}`}>
-                    Settings</a>
+                    <NavLink to="/settings" className={({isActive}) => 
+                        `block py-1 ${isActive ? classs : ""}`}>Settings
+                    </NavLink>
                 </li>
             </ul>
         </aside>
