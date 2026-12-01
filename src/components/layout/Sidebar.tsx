@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { NavLink } from "react-router";
 import { Link } from "react-router";
 
 type SidebarProps = {
@@ -23,9 +24,9 @@ export default function Sidebar({isOpen}: SidebarProps) {
                     } className={`block py-1 ${selection === "overview" ? classs : ""}`}>Overview</a>
                 </li>
                 <li>
-                    <Link to="/website-analytics" onClick={
-                        () => switchSelection("website")
-                    } className={`block py-1 ${selection === "website" ? classs : ""}`}>Website Analytics</Link>
+                    <NavLink to="/website-analytics" className={({isActive}) => 
+                        `block py-1 ${isActive ? classs : ""}`}>
+                    </NavLink>
                 </li>
                 <li>
                     <a href="#" onClick={
