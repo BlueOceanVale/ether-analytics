@@ -42,3 +42,13 @@ export const metrics = [
         description: "Compared to last month"
     }
 ];
+
+export const revenueData = [
+    {day:"Mon", revenue:3300},
+    {day:"Tue", revenue:3000},
+    {day:"Wed", revenue:2800},
+    {day:"Thu", revenue:2700},
+    {day:"Fri", revenue:3800},
+    {day:"Sat", revenue:3900},
+    {day:"Sun", revenue:4100},
+]
