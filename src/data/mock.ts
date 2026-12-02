@@ -1,27 +1,3 @@
-export const metrics = [
-    {
-        title:"Visitors", 
-        change:12, 
-        value:"1259", 
-        description:"nice!"
-    },
-    {
-        title:"Pageviews", 
-        change:8, 
-        value:"9089", 
-        description:"that's cool!"},
-    {
-        title:"Bounce rate", 
-        change:-3, 
-        value:"49%", 
-        description:"looking good!"},
-    {
-        title:"Avg. Session duration", 
-        change:5, 
-        value:"2m 45s", 
-        description:"all great!"
-    }
-]
 
 export const visitorData = [
     { day: "Mon", visitors: 120 },
@@ -38,4 +14,31 @@ export const trafficSources = [
     { source: "Search", visitors: 310, fill: "#22c55e" },
     { source: "Social", visitors: 180, fill: "#f59e0b" },
     { source: "Referral", visitors: 90, fill: "#a855f7" },
+];
+
+export const metrics = [
+    {
+        title: "Total Revenue",
+        change: 12,
+        value: "₹2,45,000",
+        description: "Compared to last month"
+    },
+    {
+        title: "Total Orders",
+        change: 8,
+        value: "384",
+        description: "Compared to last month"
+    },
+    {
+        title: "Website Visitors",
+        change: 15,
+        value: "12,590",
+        description: "Compared to last month"
+    },
+    {
+        title: "New Customers",
+        change: 6,
+        value: "126",
+        description: "Compared to last month"
+    }
 ];

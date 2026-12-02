@@ -13,7 +13,7 @@ export default function VisitorChart() {
     return (
         <div >
             <h3 className="font-bold mt-4 text-xl">
-                Visitors over time
+                Revenue Overview
             </h3>
             <ResponsiveContainer width="100%" height={300} className="mt-10 bg-white shadow-[2px_2px_8px_rgba(0,0,0,0.08)] rounded-xl relative z-10">
                 <LineChart data={visitorData}>
