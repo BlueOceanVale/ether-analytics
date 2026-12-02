@@ -52,3 +52,30 @@ export const revenueData = [
     {day:"Sat", revenue:3900},
     {day:"Sun", revenue:4100},
 ]
+
+export const websiteMetrics = [
+    {
+        title: "Visitors",
+        change: 12,
+        value: "1259",
+        description: "Compared to last month"
+    },
+    {
+        title: "Pageviews",
+        change: 8,
+        value: "9089",
+        description: "Compared to last month"
+    },
+    {
+        title: "Bounce Rate",
+        change: -3,
+        value: "49%",
+        description: "Compared to last month"
+    },
+    {
+        title: "Avg. Session Duration",
+        change: 5,
+        value: "2m 45s",
+        description: "Compared to last month"
+    }
+];

@@ -1,14 +1,16 @@
 type HeaderProps = {
     onMenuClick: () => void;
+    name: string;
+    description: string
 }
 
-export default function Header({ onMenuClick }: HeaderProps ) {
+export default function Header({ onMenuClick, name, description }: HeaderProps) {
 
     return (
         <header className="flex flex-row p-2 w-full mb-2">
             <div>
-                <h1 className="font-bold text-2xl mb-2">Overview</h1>
-                <p className="text-gray-600 mb-10">The latest data crunched just for you!</p>
+                <h1 className="font-bold text-2xl mb-2">{name}</h1>
+                <p className="text-gray-600 mb-10">{description}</p>
                 <button className="bg-white shadow-[2px_2px_2px_rgba(0,0,0,0.10)] px-2 py-1 rounded-2xl">Last 1 week</button>
             </div>
             <div className="flex flex-1">
