@@ -2,7 +2,7 @@ import Header from "../components/layout/Header.tsx";
 import Sidebar from "../components/layout/Sidebar.tsx";
 import { useState } from "react";
 import TrafficSourcesChart from "../components/ui/TrafficSourcesChart.tsx";
-import { metrics } from "../data/mock.ts";
+import { businessMetrics } from "../data/mock.ts";
 import Card from "../components/ui/MetricCard.tsx";
 import RevenueChart from "../components/ui/RevenueChart.tsx";
 
@@ -16,7 +16,7 @@ export default function BusinessAnalytics() {
                     <Header onMenuClick={() => setMenuOpen(prev => !prev)} name="Business Analytics" description=""/>
                         
                     <section className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 xl:grid-cols-4">
-                        {metrics.map((metric) => (
+                        {businessMetrics.map((metric) => (
                             <Card key={metric.title} {...metric} />
                         ))}
                         <div className="col-span-full mt-8 xl:col-span-3">

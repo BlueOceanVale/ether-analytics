@@ -42,6 +42,32 @@ export const metrics = [
         description: "Compared to last month"
     }
 ];
+export const businessMetrics = [
+    {
+        title: "Total Revenue",
+        change: 18,
+        value: "₹3,82,600",
+        description: "Compared to last month"
+    },
+    {
+        title: "Total Orders",
+        change: 11,
+        value: "527",
+        description: "Compared to last month"
+    },
+    {
+        title: "Total Customers",
+        change: 9,
+        value: "412",
+        description: "Compared to last month"
+    },
+    {
+        title: "Average Order Value",
+        change: 6,
+        value: "726",
+        description: "Compared to last month"
+    }
+]
 
 export const revenueData = [
     {day:"Mon", revenue:3300},
