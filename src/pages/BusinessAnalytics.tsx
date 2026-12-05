@@ -4,7 +4,7 @@ import { useState } from "react";
 import TrafficSourcesChart from "../components/ui/TrafficSourcesChart.tsx";
 import { businessMetrics } from "../data/mock.ts";
 import Card from "../components/ui/MetricCard.tsx";
-import RevenueChart from "../components/ui/RevenueChart.tsx";
+import OrdersChart from "../components/ui/OrdersChart.tsx";
 
 export default function BusinessAnalytics() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -20,7 +20,7 @@ export default function BusinessAnalytics() {
                             <Card key={metric.title} {...metric} />
                         ))}
                         <div className="col-span-full mt-8 xl:col-span-3">
-                            <RevenueChart />
+                            <OrdersChart />
                         </div>
                         <div className="col-span-full mt-8 xl:col-span-1">
                             <TrafficSourcesChart />

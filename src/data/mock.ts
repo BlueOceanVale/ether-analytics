@@ -69,6 +69,16 @@ export const businessMetrics = [
     }
 ]
 
+export const ordersData = [
+  { day: "Mon", orders: 42 },
+  { day: "Tue", orders: 58 },
+  { day: "Wed", orders: 51 },
+  { day: "Thu", orders: 64 },
+  { day: "Fri", orders: 89 },
+  { day: "Sat", orders: 102 },
+  { day: "Sun", orders: 76 },
+];
+
 export const revenueData = [
     {day:"Mon", revenue:3300},
     {day:"Tue", revenue:3000},
