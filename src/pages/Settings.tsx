@@ -1,6 +1,6 @@
 import Header from "../components/layout/Header.tsx";
 import Sidebar from "../components/layout/Sidebar.tsx";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 type SettingItemProps = {
     name: string;
