@@ -60,7 +60,7 @@ function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (che
 export default function Settings() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [saved, setSaved] = useState(false);
-    const [settings, setSettings] = useState<SettingsState>(() => {
+    const [savedSettings, setSavedSettings] = useState<SettingsState>(() => {
         try {
             const stored = localStorage.getItem("ether-analytics-settings");
             return stored ? { ...defaultSettings, ...JSON.parse(stored) } : defaultSettings;
@@ -68,6 +68,9 @@ export default function Settings() {
             return defaultSettings;
         }
     });
+    const [settings, setSettings] = useState<SettingsState>(savedSettings);
+
+    const isDirty = JSON.stringify(settings) !== JSON.stringify(savedSettings);
 
     const update = <K extends keyof SettingsState>(key: K, value: SettingsState[K]) => {
         setSettings((current) => ({ ...current, [key]: value }));
@@ -76,17 +79,19 @@ export default function Settings() {
 
     const saveSettings = () => {
         localStorage.setItem("ether-analytics-settings", JSON.stringify(settings));
+        setSavedSettings(settings);
         setSaved(true);
         window.setTimeout(() => setSaved(false), 2200);
     };
 
     const resetSettings = () => {
         setSettings(defaultSettings);
+        setSavedSettings(defaultSettings);
         localStorage.removeItem("ether-analytics-settings");
         setSaved(false);
     };
 
-    const inputClass = "w-full min-w-48 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 sm:w-56";
+    const inputClass = "w-full min-w-48 rounded-xl border border-gray-200 bg-gray-50/80 px-3.5 py-2.5 text-sm font-medium text-gray-900 shadow-sm outline-none transition hover:border-gray-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 sm:w-56";
 
     return (
         <main className="flex min-h-screen">
@@ -95,9 +100,12 @@ export default function Settings() {
             <div className="min-w-0 flex-1 bg-gray-100/60">
                 <Header onMenuClick={() => setMenuOpen((prev) => !prev)} name="Settings" description="Manage your workspace and analytics preferences" />
 
-                <section className="grid grid-cols-1 gap-4 p-4 pb-8 xl:grid-cols-2">
-                    <div className="rounded-2xl bg-white p-5 shadow-[1px_2px_6px_rgba(0,0,0,0.08)]">
-                        <h2 className="mb-2 text-xl font-bold">Appearance</h2>
+                <section className="grid grid-cols-1 gap-5 p-4 pb-28 xl:grid-cols-2">
+                    <div className="rounded-2xl border border-gray-200/70 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                        <div className="mb-1 flex items-center gap-3 border-b border-gray-100 pb-4">
+                            <span className="h-8 w-1 rounded-full bg-blue-600" />
+                            <h2 className="text-lg font-bold text-gray-950">Appearance</h2>
+                        </div>
                         <Item
                             name="Theme"
                             description="Choose a light or dark interface."
@@ -119,8 +127,11 @@ export default function Settings() {
                         />
                     </div>
 
-                    <div className="rounded-2xl bg-white p-5 shadow-[1px_2px_6px_rgba(0,0,0,0.08)]">
-                        <h2 className="mb-2 text-xl font-bold">Date & Time</h2>
+                    <div className="rounded-2xl border border-gray-200/70 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                        <div className="mb-1 flex items-center gap-3 border-b border-gray-100 pb-4">
+                            <span className="h-8 w-1 rounded-full bg-violet-500" />
+                            <h2 className="text-lg font-bold text-gray-950">Date &amp; Time</h2>
+                        </div>
                         <Item
                             name="Default date range"
                             description="Choose the initial reporting period."
@@ -153,8 +164,11 @@ export default function Settings() {
                         />
                     </div>
 
-                    <div className="rounded-2xl bg-white p-5 shadow-[1px_2px_6px_rgba(0,0,0,0.08)]">
-                        <h2 className="mb-2 text-xl font-bold">Chart Preferences</h2>
+                    <div className="rounded-2xl border border-gray-200/70 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                        <div className="mb-1 flex items-center gap-3 border-b border-gray-100 pb-4">
+                            <span className="h-8 w-1 rounded-full bg-emerald-500" />
+                            <h2 className="text-lg font-bold text-gray-950">Chart Preferences</h2>
+                        </div>
                         <Item
                             name="Default chart type"
                             description="Choose the default chart visualization."
@@ -181,8 +195,11 @@ export default function Settings() {
                         />
                     </div>
 
-                    <div className="rounded-2xl bg-white p-5 shadow-[1px_2px_6px_rgba(0,0,0,0.08)]">
-                        <h2 className="mb-2 text-xl font-bold">Regional Preferences</h2>
+                    <div className="rounded-2xl border border-gray-200/70 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                        <div className="mb-1 flex items-center gap-3 border-b border-gray-100 pb-4">
+                            <span className="h-8 w-1 rounded-full bg-amber-500" />
+                            <h2 className="text-lg font-bold text-gray-950">Regional Preferences</h2>
+                        </div>
                         <Item
                             name="Currency"
                             description="Choose the currency used for monetary values."
@@ -200,11 +217,19 @@ export default function Settings() {
                         />
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 rounded-2xl bg-white p-5 shadow-[1px_2px_6px_rgba(0,0,0,0.08)] xl:col-span-2">
+                    <div className="fixed bottom-4 left-4 right-4 z-20 flex items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white/95 p-3 shadow-[0_8px_30px_rgba(15,23,42,0.14)] backdrop-blur md:left-60 xl:left-60 xl:col-span-2">
                         <button type="button" onClick={resetSettings} className="rounded-xl px-4 py-2.5 font-semibold text-gray-600 transition hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400">Reset to defaults</button>
                         <div className="flex items-center gap-3">
-                            {saved && <span role="status" className="text-sm font-medium text-green-600">Settings saved</span>}
-                            <button type="button" onClick={saveSettings} className="rounded-xl bg-blue-600 px-4 py-2.5 font-semibold text-white shadow-[0px_2px_6px_rgba(37,99,235,0.25)] transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">Save changes</button>
+                            {saved && <span role="status" className="hidden text-sm font-medium text-green-600 sm:inline">Settings saved</span>}
+                            {isDirty && !saved && <span className="hidden text-sm font-medium text-amber-600 sm:inline">Unsaved changes</span>}
+                            <button
+                                type="button"
+                                onClick={saveSettings}
+                                disabled={!isDirty && !saved}
+                                className="rounded-xl bg-blue-600 px-4 py-2.5 font-semibold text-white shadow-[0px_2px_6px_rgba(37,99,235,0.25)] transition enabled:hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                            >
+                                Save changes
+                            </button>
                         </div>
                     </div>
                 </section>

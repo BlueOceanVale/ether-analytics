@@ -13,7 +13,7 @@ export default function App() {
         <Route path="/website-analytics" element={<WebsiteAnalytics/>} />
         <Route path="/business-analytics" element={<BusinessAnalytics/>} />
         <Route path="/reports" element={<Reports/>} />
-        <Route path="/settings" element={<Settings/>} />
+        <Route path="/settings" element={<Settings/>} />  
       </Routes>
     </BrowserRouter>
   )
