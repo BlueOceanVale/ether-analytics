@@ -10,7 +10,7 @@ import {
 } from "recharts";
 
 const formatCurrency = (value: number | string | undefined) =>
-    `₹${Number(value ?? 0).toLocaleString("en-IN")}`;
+    `${localStorage.getItem('currency')}${Number(value ?? 0).toLocaleString("en-IN")}`;
 
 export default function RevenueChart() {
     return (
